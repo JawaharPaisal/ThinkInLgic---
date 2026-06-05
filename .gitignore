@@ -1,0 +1,13 @@
+# Ignore Node modules in all folders
+node_modules/
+**/node_modules/
+
+# Ignore text files, markdown files, docx, and pdf files
+*.txt
+*.md
+*.docx
+*.pdf
+
+# Optional: ignore logs and environment files
+*.log
+.env
