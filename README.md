@@ -1,113 +1,370 @@
-# ThinkInLogic
+# ThinkInLogic 🧠
 
-**ThinkInLogic** is an AI-assisted learning platform for coding and technical skill development. It combines a React frontend, Node.js backend, MongoDB persistence, and a Python-based reinforcement learning engine to deliver adaptive learning recommendations.
+**Adaptive Coding Practice & Placement Readiness Platform powered by Reinforcement Learning**
 
-## Key Features
+ThinkInLogic is an AI-assisted learning platform designed to personalize coding practice and technical skill development based on a student's learning performance.
 
-- Role-based access: **Admin**, **Student**, and optional **Mentor**
-- Course and topic management with content structure
-- Multiple choice assessments with hidden topic-level evaluation
-- Coding practice problems organized by difficulty
-- Personalized recommendations powered by a Q-learning agent
-- Progress tracking and placement readiness analytics
+The platform combines a **Q-Learning reinforcement learning engine** with a full-stack learning environment to dynamically recommend learning paths based on assessment performance, coding progress, and topic dependencies.
 
-## Repository Structure
+> **Core idea:** Instead of giving every student the same learning sequence, ThinkInLogic models the student's learning state and uses reinforcement learning to recommend what they should learn next.
+
+---
+
+## 🚀 Why ThinkInLogic?
+
+Traditional coding practice platforms generally provide the same set of problems or predefined learning paths to every learner.
+
+ThinkInLogic approaches this as a **sequential decision-making problem**.
+
+A student's performance continuously changes their learning state:
+
+```text
+MCQ Performance
+      +
+Coding Performance
+      +
+Topic Prerequisites
+      ↓
+Student Learning State
+      ↓
+Q-Learning Agent
+      ↓
+Recommended Topic / Learning Action
+      ↓
+New Performance
+      ↓
+Updated Learning State
+```
+
+The recommendation engine therefore learns which learning actions are more appropriate for different student states.
+
+---
+
+## 🤖 Reinforcement Learning Engine
+
+The core intelligence of ThinkInLogic is a **Q-Learning based adaptive recommendation engine**, implemented as an independent Python service.
+
+### Learning formulation
+
+The recommendation problem is modeled using:
+
+* **State** — representation of the student's current learning condition based on performance and topic progress
+* **Actions** — possible learning topics/actions that can be recommended
+* **Reward** — feedback derived from the learner's subsequent performance
+* **Q-Value** — estimated usefulness of taking an action from a particular learning state
+
+The Q-Learning agent updates its knowledge as the learner progresses, allowing recommendations to adapt to changing performance.
+
+### High-level architecture
+
+```text
+┌───────────────────────────────────────────┐
+│              React Frontend               │
+│                                           │
+│  Assessments • Coding • Progress •       │
+│  Recommendations • Analytics              │
+└─────────────────────┬─────────────────────┘
+                      │
+                      ▼
+┌───────────────────────────────────────────┐
+│          Node.js / Express Backend        │
+│                                           │
+│  Authentication • APIs • Student Data    │
+│  Assessment Results • Learning Progress  │
+└──────────────┬────────────────────────────┘
+               │
+               │ Recommendation Request
+               ▼
+┌───────────────────────────────────────────┐
+│          Python RL Engine                 │
+│                                           │
+│             Q-Learning Agent              │
+│                                           │
+│  State → Action → Reward → Q-Update      │
+└─────────────────────┬─────────────────────┘
+                      │
+                      ▼
+              Recommended Topic
+```
+
+The RL engine is exposed through a **Flask API**, allowing the main application to communicate with the recommendation model independently.
+
+---
+
+## ✨ Key Features
+
+### 🎯 Adaptive Learning Recommendations
+
+Personalized learning recommendations generated using a Q-Learning agent based on learner performance and topic progress.
+
+### 📝 Intelligent Assessments
+
+Multiple-choice assessments with topic-level evaluation to capture a learner's strengths and weaknesses.
+
+### 💻 Coding Practice
+
+Coding problems organized by difficulty to track practical programming performance.
+
+### 📊 Progress & Placement Analytics
+
+Track learning progress and generate placement-readiness insights from assessment and coding performance.
+
+### 👥 Role-Based Platform
+
+Supports different platform roles:
+
+* **Admin** — course, topic and platform management
+* **Student** — assessments, coding practice and personalized learning
+* **Mentor** — optional mentoring and learner monitoring functionality
+
+### 🔐 Authentication & Security
+
+* JWT-based authentication
+* Google OAuth
+* Role-based access control
+* Secure API communication
+
+### 🐳 Secure Code Execution
+
+Docker-based code execution provides an isolated environment for running coding submissions.
+
+---
+
+## 🏗️ Technology Stack
+
+| Component      | Technology                                 |
+| -------------- | ------------------------------------------ |
+| Frontend       | React                                      |
+| Backend        | Node.js, Express.js                        |
+| AI / ML        | Python, Q-Learning, Reinforcement Learning |
+| RL API         | Flask                                      |
+| Database       | MongoDB                                    |
+| Authentication | JWT, Google OAuth                          |
+| Code Execution | Docker                                     |
+| Architecture   | Full-stack + independent ML service        |
+
+---
+
+## 📁 Repository Structure
 
 ```text
 ThinkInLogic/
-  backend/      # Node.js + Express API
-  frontend/     # React application
-  rl-engine/    # Python Flask Q-learning service
-  docs/         # Project documentation and design notes
-  README.md     # Project overview and setup instructions
+│
+├── backend/          # Node.js + Express REST API
+│
+├── frontend/         # React application
+│
+├── rl-engine/        # Python Flask Q-Learning service
+│
+├── docs/             # Project documentation and design notes
+│
+└── README.md
 ```
 
-## Getting Started
+---
+
+## 🔄 How the AI Recommendation Flow Works
+
+```text
+1. Student completes an assessment
+              ↓
+2. Performance is evaluated at topic level
+              ↓
+3. Student's learning state is updated
+              ↓
+4. State is sent to the RL engine
+              ↓
+5. Q-Learning agent evaluates possible actions
+              ↓
+6. Highest-value learning action is selected
+              ↓
+7. Recommended topic is returned
+              ↓
+8. Student continues learning
+              ↓
+9. New performance provides feedback
+              ↓
+10. Q-values are updated
+```
+
+This creates an adaptive feedback loop where recommendations can evolve with the learner.
+
+---
+
+## 🧪 Research
+
+ThinkInLogic is also the basis of the research work:
+
+**"ThinkInLogic: A Discretized State-Space Q-Learning Framework for Adaptive Coding Recommendation Systems"**
+
+The research explores the use of a discretized state-space representation and Q-Learning to generate personalized coding-learning recommendations using learner performance, assessments, and prerequisite topic dependencies.
+
+🏆 **Best Paper — First Prize, Research Conclave 2026**
+PSG College of Technology
+
+---
+
+## ⚙️ Getting Started
 
 ### Prerequisites
 
-- Node.js
-- npm
-- Python 3.10+ (or compatible)
-- MongoDB
+Make sure the following are installed:
 
-### 1. Start MongoDB
+* Node.js
+* npm
+* Python 3.10+
+* MongoDB
+* Docker
 
-Ensure MongoDB is running locally before launching the services.
+### 1. Clone the repository
 
-### 2. Run the RL engine
+```bash
+git clone https://github.com/JawaharPaisal/ThinkInLogic.git
+cd ThinkInLogic
+```
+
+### 2. Start MongoDB
+
+Ensure MongoDB is running locally.
+
+### 3. Start the RL Engine
+
+```bash
+cd rl-engine
+
+python -m venv .venv
+```
+
+Activate the virtual environment.
+
+**Windows:**
 
 ```powershell
-cd "d:\SEM4-major project\ThinkInLogic\rl-engine"
-python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Start the service:
+
+```bash
 python app.py
 ```
 
-The RL service should be available at `http://localhost:8000`.
+The RL service runs on:
 
-### 3. Run the backend
+```text
+http://localhost:8000
+```
 
-```powershell
-cd "d:\SEM4-major project\ThinkInLogic\backend"
+### 4. Start the Backend
+
+```bash
+cd ../backend
 npm install
 npm start
 ```
 
-The backend API should be available at `http://localhost:5000`.
+The backend runs on:
 
-### 4. Run the frontend
+```text
+http://localhost:5000
+```
 
-```powershell
-cd "d:\SEM4-major project\ThinkInLogic\frontend"
+### 5. Start the Frontend
+
+```bash
+cd ../frontend
 npm install
 npm start
 ```
 
-The frontend should open at `http://localhost:3000`.
+The frontend runs on:
 
-## Configuration
+```text
+http://localhost:3000
+```
 
-### Environment variables
+---
 
-- `backend/.env`
-  - `PORT=5000`
-  - `MONGODB_URI=`
-  - `JWT_SECRET=`
-  - `FRONTEND_URL=http://localhost:3000`
-  - `RL_ENGINE_URL=http://localhost:8000`
-- `frontend/.env`
-  - `REACT_APP_API_URL=http://localhost:5000/api`
-- `rl-engine/.env`
-  - `PORT=8000`
+## 🔐 Environment Configuration
 
-## Useful Commands
+### Backend
 
-- Start backend in development mode: `npm run dev`
-- Run frontend: `npm start`
-- Install backend dependencies: `npm install`
-- Install frontend dependencies: `npm install`
-- Install RL engine dependencies: `pip install -r requirements.txt`
+Create `backend/.env`:
 
-## Notes
+```env
+PORT=5000
+MONGODB_URI=
+JWT_SECRET=
+FRONTEND_URL=http://localhost:3000
+RL_ENGINE_URL=http://localhost:8000
+```
 
-- The `frontend` directory is currently tracked as a nested git repository; if you want it included in the main repo, remove the embedded repository configuration and commit it normally.
-- For RL details, see `rl-engine/README.md`.
+### Frontend
 
-## Screenshots
-<img width="1866" height="1038" alt="Screenshot 2026-03-24 103201" src="https://github.com/user-attachments/assets/f0dc6fd6-36fc-4423-b9cd-597c6b01a156" />
+Create `frontend/.env`:
 
-<img width="1862" height="1037" alt="Screenshot 2026-03-24 103746" src="https://github.com/user-attachments/assets/cc2ca693-a91f-4494-9061-cb8c9e3121e1" />
+```env
+REACT_APP_API_URL=http://localhost:5000/api
+```
 
-<img width="1851" height="1033" alt="Screenshot 2026-03-24 103828" src="https://github.com/user-attachments/assets/4f669ffb-c032-48fd-8f92-0d674c3d6b17" />
+### RL Engine
 
-<img width="1919" height="1067" alt="Screenshot 2026-03-24 104222" src="https://github.com/user-attachments/assets/7fa428d6-1861-4908-8c92-088f3705ab24" />
+Create `rl-engine/.env`:
 
-<img width="1919" height="1066" alt="Screenshot 2026-03-24 104329" src="https://github.com/user-attachments/assets/5b34ac2f-bfea-439a-8c91-221e100bfd00" />
+```env
+PORT=8000
+```
 
-<img width="1919" height="1057" alt="Screenshot 2026-03-24 104431" src="https://github.com/user-attachments/assets/e2c1faae-42ff-4c8b-a1d1-e2bab34371ee" />
+> Never commit API keys, passwords, database credentials, JWT secrets, or other sensitive values to the repository.
 
-<img width="1864" height="1039" alt="Screenshot 2026-04-25 110428" src="https://github.com/user-attachments/assets/58a52a6a-60ec-4acf-bcaa-51f404725197" />
+---
 
-Thanking You...
+## 📸 Screenshots
+
+### Learning Platform
+
+<img width="1866" height="1038" alt="ThinkInLogic dashboard" src="https://github.com/user-attachments/assets/f0dc6fd6-36fc-4423-b9cd-597c6b01a156" />
+
+### Assessments
+
+<img width="1862" height="1037" alt="ThinkInLogic assessment interface" src="https://github.com/user-attachments/assets/cc8c9a693-a91f-4498-9061-cb8c9e3121e1" />
+
+### Learning & Coding Experience
+
+<img width="1851" height="1033" alt="ThinkInLogic learning interface" src="https://github.com/user-attachments/assets/4f669ffb-1861-4908-8c92-088f3705ab24" />
+
+---
+
+## 🔮 Future Work
+
+Potential directions for extending ThinkInLogic include:
+
+* Deep reinforcement learning for larger state spaces
+* Context-aware recommendation strategies
+* More granular learner modeling
+* Improved reward-function design
+* Learning-path optimization across multiple prerequisite graphs
+* Experimentation and evaluation of recommendation policies
+
+---
+
+## 👨‍💻 Project
+
+**ThinkInLogic**
+Adaptive Coding Practice & Placement Readiness Platform
+
+Built using **Reinforcement Learning + Full-Stack Engineering**.
+
+If you are interested in adaptive learning systems, reinforcement learning, or AI-powered education, feel free to explore the repository.
